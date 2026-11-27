@@ -1,0 +1,41 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2933;
+  background: #f5f7fa;
+  --border: #d9e2ec;
+  --accent: #0b5cad;
+  --error: #b42318;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.app { display: flex; flex-direction: column; gap: 16px; padding: 16px 24px; min-height: 100vh; }
+.topbar { display: flex; align-items: baseline; gap: 12px; }
+.topbar h1 { margin: 0; font-size: 22px; color: var(--accent); }
+.muted { color: #627d98; font-size: 13px; }
+.error { color: var(--error); }
+.filters { display: flex; gap: 16px; flex-wrap: wrap; }
+.filters label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #486581; }
+.filters select, .filters input { font: inherit; font-weight: 400; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; min-width: 200px; background: #fff; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.kpi { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; display: flex; flex-direction: column; }
+.kpi-label { font-size: 12px; color: #627d98; }
+.kpi-value { font-size: 22px; font-weight: 600; }
+.content { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; flex: 1; }
+.grid { height: 560px; }
+.detail { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.detail-empty { color: #627d98; justify-content: center; text-align: center; }
+.detail-header { display: flex; justify-content: space-between; align-items: flex-start; }
+.detail-header h2 { margin: 0 0 4px; font-size: 18px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; font-size: 14px; }
+.facts dt { color: #627d98; }
+.facts dd { margin: 0; font-weight: 500; }
+.notes { display: flex; flex-direction: column; gap: 6px; }
+.notes label { font-size: 12px; font-weight: 600; color: #486581; }
+.notes textarea { font: inherit; padding: 8px; border: 1px solid var(--border); border-radius: 6px; resize: vertical; }
+.notes-actions { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.link { background: none; border: none; color: #627d98; padding: 2px 6px; }
+@media (max-width: 900px) {
+  .content { grid-template-columns: 1fr; }
+}
